@@ -482,7 +482,7 @@
 		<value name="eTS_ReadComplete" value="2"/>
 		<value name="eTS_Done" value="3"/>
 	</metaenum>
-	<metaenum refname="ETutorialEvent">
+	<metaenum refname="CTutorialArenaMessage_ETutorialEvent">
 		<value name="eTE_TwoPlayerOnlyWarning" value="0"/>
 		<value name="eTE_EnteredArenaSelectionMenu" value="1"/>
 	</metaenum>
@@ -544,7 +544,7 @@
 		<value name="kSliderStateEaseOut" value="3"/>
 		<value name="kSliderStateDone" value="4"/>
 	</metaenum>
-	<metaenum refname="EState">
+	<metaenum refname="CGuiListItemPopulatorLeaderboard_EState">
 		<value name="eS_Idle" value="0"/>
 		<value name="eS_ReadPending" value="1"/>
 		<value name="eS_ReadComplete" value="2"/>
@@ -914,7 +914,7 @@
 		<value name="eEEP_SpawnEvent" value="0"/>
 		<value name="eEEP_DeathEvent" value="1"/>
 	</metaenum>
-	<metaenum refname="ETutorialEvent">
+	<metaenum refname="CTutorialAbilityShopMessage_ETutorialEvent">
 		<value name="eTE_EnteredAbilityShopChoosePart" value="0"/>
 		<value name="eTE_EnteredAbilityShop" value="1"/>
 		<value name="eTE_ViewedUpgradeOnUnavailableBranchingPath" value="2"/>
@@ -1110,7 +1110,7 @@
 		<value name="eST_Ascending" value="0"/>
 		<value name="eST_Descending" value="1"/>
 	</metaenum>
-	<metaenum refname="ESkylanderMinionAIState">
+	<metaenum refname="CVampyPowerUpComponent_ESkylanderMinionAIState">
 		<value name="eSMAIS_Idle" value="0"/>
 		<value name="eSMAIS_TakeOff" value="1"/>
 		<value name="eSMAIS_MoveToTarget" value="2"/>
@@ -1156,7 +1156,7 @@
 		<value name="eSMS_Paused" value="3"/>
 		<value name="eSMS_Stopped" value="4"/>
 	</metaenum>
-	<metaenum refname="Status">
+	<metaenum refname="igPS3SoftKeyboard_Status">
 		<value name="kActive" value="0"/>
 		<value name="kComplete" value="1"/>
 		<value name="kAborted" value="2"/>
@@ -1165,7 +1165,7 @@
 		<value name="eTAT_Min" value="0"/>
 		<value name="eTAT_Max" value="1"/>
 	</metaenum>
-	<metaenum refname="EStatus">
+	<metaenum refname="CTurboSpeedsterStatusMessage_EStatus">
 		<value name="eS_BoostStarted" value="0"/>
 		<value name="eS_BoostExpired" value="1"/>
 	</metaenum>
@@ -1410,7 +1410,7 @@
 		<value name="eR_Loading" value="1"/>
 		<value name="eR_NumRenderers" value="2"/>
 	</metaenum>
-	<metaenum refname="EJumpPolicy">
+	<metaenum refname="CGrindRailPoint_EJumpPolicy">
 		<value name="eJP_Allowed" value="0"/>
 		<value name="eJP_NotAllowed" value="1"/>
 		<value name="eJP_Forced" value="2"/>
@@ -1476,7 +1476,7 @@
 		<value name="eCFAEO_True" value="1"/>
 		<value name="eCFAEO_False" value="2"/>
 	</metaenum>
-	<metaenum refname="EPriority">
+	<metaenum refname="CGuiManager_EPriority">
 		<value name="eP_DisableUnderPriority" value="-2"/>
 		<value name="eP_DisableUnderNone" value="-1"/>
 		<value name="eP_Screenspace" value="0"/>
@@ -1501,7 +1501,7 @@
 		<value name="IG_GFX_VERTEX_PIPELINE_MODE_DEFAULT" value="0"/>
 		<value name="IG_GFX_VERTEX_PIPELINE_MODE_SHADER" value="1"/>
 	</metaenum>
-	<metaenum refname="ESkylanderMinionAIState">
+	<metaenum refname="CTreeRexMinionAIComponent_ESkylanderMinionAIState">
 		<value name="eSMAIS_Idle" value="0"/>
 		<value name="eSMAIS_IdleAction" value="1"/>
 		<value name="eSMAIS_TakeOff" value="2"/>
@@ -1585,7 +1585,7 @@
 		<value name="eAT_Melee" value="1"/>
 		<value name="eAT_Ranged" value="2"/>
 	</metaenum>
-	<metaenum refname="ETutorialEvent">
+	<metaenum refname="CTutorialPortalMasterMessage_ETutorialEvent">
 		<value name="eTE_EnteredPortalMasterMenu" value="0"/>
 		<value name="eTE_EnteredAccoladesMenu" value="1"/>
 		<value name="eTE_EnteredBonusMissionsMenu" value="2"/>
@@ -1669,7 +1669,7 @@
 		<value name="kEffect" value="2"/>
 		<value name="kAll" value="3"/>
 	</metaenum>
-	<metaenum refname="EResult">
+	<metaenum refname="CPlayerRespawnGroundChecker_EResult">
 		<value name="eR_None" value="0"/>
 		<value name="eR_Pending" value="1"/>
 		<value name="eR_Success" value="2"/>
@@ -1827,12 +1827,12 @@
 		<value name="kTypeFormat" value="14"/>
 		<value name="kTypeCommit" value="15"/>
 	</metaenum>
-	<metaenum refname="Priority">
+	<metaenum refname="igFileWorkItem_Priority">
 		<value name="kPriorityLow" value="0"/>
 		<value name="kPriorityNormal" value="1"/>
 		<value name="kPriorityHigh" value="2"/>
 	</metaenum>
-	<metaenum refname="Status">
+	<metaenum refname="igFileWorkItem_Status">
 		<value name="kStatusInactive" value="0"/>
 		<value name="kStatusActive" value="1"/>
 		<value name="kStatusComplete" value="2"/>
@@ -2057,7 +2057,7 @@
 		<value name="eSMEH_EventFired" value="3"/>
 		<value name="eSMEH_Detached" value="4"/>
 	</metaenum>
-	<metaenum refname="ESkylanderMinionAIState">
+	<metaenum refname="CSonicBoomMinionAIComponent_ESkylanderMinionAIState">
 		<value name="eSMAIS_Idle" value="0"/>
 		<value name="eSMAIS_InPlace" value="1"/>
 		<value name="eSMAIS_FollowHero" value="2"/>
@@ -2155,7 +2155,7 @@
 		<value name="eWMIB_DisableComponent" value="0"/>
 		<value name="eWMIB_StopMoving" value="1"/>
 	</metaenum>
-	<metaenum refname="ESkylanderMinionAIState">
+	<metaenum refname="CHexMinionAIComponent_ESkylanderMinionAIState">
 		<value name="eSMAIS_Idle" value="0"/>
 		<value name="eSMAIS_RotateToTarget" value="1"/>
 		<value name="eSMAIS_Attack" value="2"/>
@@ -2235,7 +2235,7 @@
 		<value name="eMT_Increment" value="2"/>
 		<value name="eMT_Cancel" value="3"/>
 	</metaenum>
-	<metaenum refname="EResult">
+	<metaenum refname="CPlayerRespawnBlockerChecker_EResult">
 		<value name="eR_None" value="0"/>
 		<value name="eR_Pending" value="1"/>
 		<value name="eR_Blocked" value="2"/>
@@ -2299,7 +2299,7 @@
 		<value name="ePCAR_HitReact" value="3"/>
 		<value name="ePCAR_Other" value="4"/>
 	</metaenum>
-	<metaenum refname="EPriority">
+	<metaenum refname="CVisualDataBoxComponentData_EPriority">
 		<value name="kHigh" value="0"/>
 		<value name="kMedium" value="1"/>
 		<value name="kLow" value="2"/>
@@ -2308,7 +2308,7 @@
 		<value name="kSpacial" value="0"/>
 		<value name="kTime" value="1"/>
 	</metaenum>
-	<metaenum refname="EType">
+	<metaenum refname="CNetworkEventMapProgress_EType">
 		<value name="eNEMPT_MapEnter" value="0"/>
 		<value name="eNEMPT_MapExit" value="1"/>
 		<value name="eNEMPT_SectionEnter" value="2"/>
@@ -2488,11 +2488,6 @@
 		<value name="eTCT_Radius" value="2"/>
 		<value name="eTCT_Max" value="3"/>
 	</metaenum>
-	<metaenum refname="CapsMode">
-		<value name="kDefault" value="0"/>
-		<value name="kForceUpperCase" value="1"/>
-		<value name="kForceLowerCase" value="2"/>
-	</metaenum>
 	<metaenum refname="ESpawnPointForPlayer">
 		<value name="eSPP_One" value="0"/>
 		<value name="eSPP_Two" value="1"/>
@@ -2632,7 +2627,7 @@
 		<value name="kStateAborting" value="8"/>
 		<value name="kStateFailed" value="9"/>
 	</metaenum>
-	<metaenum refname="EStatus">
+	<metaenum refname="Corruption_EStatus">
 		<value name="eS_Pure" value="0"/>
 		<value name="eS_Corrupting" value="1"/>
 		<value name="eS_CorruptionFail" value="2"/>
@@ -2650,7 +2645,7 @@
 		<value name="kOut" value="1"/>
 		<value name="kIn" value="2"/>
 	</metaenum>
-	<metaenum refname="EState">
+	<metaenum refname="CSlider_EState">
 		<value name="eSTT_Standby" value="0"/>
 		<value name="eSTT_EaseIn" value="1"/>
 		<value name="eSTT_Sustain" value="2"/>
@@ -2730,7 +2725,7 @@
 		<value name="eUS_postUpdate" value="3"/>
 		<value name="eUS_initial" value="3"/>
 	</metaenum>
-	<metaenum refname="ESkylanderMinionAIState">
+	<metaenum refname="CCynderGhostAIComponent_ESkylanderMinionAIState">
 		<value name="eSMAIS_Idle" value="0"/>
 		<value name="eSMAIS_MoveToAttack" value="1"/>
 		<value name="eSMAIS_Attack" value="2"/>
@@ -3110,7 +3105,7 @@
 		<value name="eBS_Failed" value="2"/>
 		<value name="eBS_Succeeded" value="3"/>
 	</metaenum>
-	<metaenum refname="EState">
+	<metaenum refname="CSwarmerAIComponent_EState">
 		<value name="eS_Unaware" value="0"/>
 		<value name="eS_ApproachDestination" value="1"/>
 		<value name="eS_AttackTrigger" value="2"/>
@@ -3162,7 +3157,7 @@
 		<value name="eWPA_GrenadeThenChargePlayer" value="3"/>
 		<value name="eWPA_Max" value="4"/>
 	</metaenum>
-	<metaenum refname="EState">
+	<metaenum refname="CJuiceBehaviorObjectives_EState">
 		<value name="eS_Queued" value="0"/>
 		<value name="eS_Active" value="1"/>
 		<value name="eS_FadingOut" value="2"/>
@@ -3254,7 +3249,7 @@
 		<value name="ePUT_Health" value="1"/>
 		<value name="ePUT_Toy" value="2"/>
 	</metaenum>
-	<metaenum refname="ESkylanderMinionAIState">
+	<metaenum refname="CGhostRoasterGhostAIComponent_ESkylanderMinionAIState">
 		<value name="eSMAIS_Spawning" value="0"/>
 		<value name="eSMAIS_Idle" value="1"/>
 		<value name="eSMAIS_MoveToAttack" value="2"/>
@@ -3275,7 +3270,7 @@
 		<value name="eRRAL_Right" value="2"/>
 		<value name="eRRAL_NUMNETS" value="3"/>
 	</metaenum>
-	<metaenum refname="Priority">
+	<metaenum refname="igThread_Priority">
 		<value name="kLow" value="50"/>
 		<value name="kNormal" value="128"/>
 		<value name="kHigh" value="200"/>
@@ -3346,7 +3341,7 @@
 		<value name="eLMBS_Normal" value="0"/>
 		<value name="eLMBS_Finished" value="1"/>
 	</metaenum>
-	<metaenum refname="EJumpPolicy">
+	<metaenum refname="CTurboSpeedsterSplinePoint_EJumpPolicy">
 		<value name="eJP_Allowed" value="0"/>
 		<value name="eJP_NotAllowed" value="1"/>
 	</metaenum>
@@ -3361,7 +3356,7 @@
 		<value name="ePZS_MatchingElement" value="1"/>
 		<value name="ePZS_NoMatchingElement" value="2"/>
 	</metaenum>
-	<metaenum refname="EState">
+	<metaenum refname="CJuiceBehaviorPowerZoneHud_EState">
 		<value name="eS_Intro" value="0"/>
 		<value name="eS_Idle" value="1"/>
 		<value name="eS_Outro" value="2"/>
@@ -3428,7 +3423,7 @@
 		<value name="eSSS_ShowTextChunk" value="2"/>
 		<value name="eSSS_Shutdown" value="3"/>
 	</metaenum>
-	<metaenum refname="ESkylanderMinionAIState">
+	<metaenum refname="CPopFizzMinionAIComponent_ESkylanderMinionAIState">
 		<value name="eSMAIS_Idle" value="0"/>
 		<value name="eSMAIS_MoveAroundHero" value="1"/>
 		<value name="eSMAIS_FollowHero" value="2"/>
@@ -3503,7 +3498,7 @@
 		<value name="eFDT_HazardTriggerVolume" value="3"/>
 		<value name="eFDT_Radius" value="4"/>
 	</metaenum>
-	<metaenum refname="EState">
+	<metaenum refname="CPlayerRespawnPointFinder_EState">
 		<value name="eS_None" value="0"/>
 		<value name="eS_InProgress" value="1"/>
 		<value name="eS_Success" value="2"/>
@@ -3725,15 +3720,6 @@
 		<value name="ePFF_NoHero" value="1024"/>
 		<value name="ePFF_Victim" value="2048"/>
 	</metaenum>
-	<metaenum refname="FocusScrollMode">
-		<value name="kFocusScrollNone" value="0"/>
-		<value name="kFocusScrollToFit" value="1"/>
-		<value name="kFocusScrollCentered" value="2"/>
-	</metaenum>
-	<metaenum refname="TouchScrollMode">
-		<value name="kTouchScrollNone" value="0"/>
-		<value name="kTouchScrollDragWithBounce" value="1"/>
-	</metaenum>
 	<metaenum refname="EDisplayStyle">
 		<value name="eDS_Standard" value="0"/>
 		<value name="eDS_ValueList" value="1"/>
@@ -3775,7 +3761,7 @@
 		<value name="eF_LEFT" value="1"/>
 		<value name="eF_RIGHT" value="2"/>
 	</metaenum>
-	<metaenum refname="EType">
+	<metaenum refname="CNetworkEventMenu_EType">
 		<value name="eNEMT_MenuEnter" value="0"/>
 		<value name="eNEMT_MenuExit" value="1"/>
 	</metaenum>
@@ -3870,7 +3856,7 @@
 		<value name="IG_GFX_SHADING_MODE_FACET" value="0"/>
 		<value name="IG_GFX_SHADING_MODE_SMOOTH" value="1"/>
 	</metaenum>
-	<metaenum refname="ETutorialEvent">
+	<metaenum refname="CTutorialItemShopMessage_ETutorialEvent">
 		<value name="eTE_EnteredItemShopChooseType" value="0"/>
 		<value name="eTE_EnteredItemShop" value="1"/>
 		<value name="eTE_ViewedLockedItem" value="2"/>
@@ -3947,7 +3933,7 @@
 		<value name="eLFBO_UseForwardAsBackwardMessage" value="1"/>
 		<value name="eLFBO_UsePreviousTriggerForwardMessage" value="2"/>
 	</metaenum>
-	<metaenum refname="ESkylanderMinionAIState">
+	<metaenum refname="CDoubleTroubleExplodingDoubleAIComponent_ESkylanderMinionAIState">
 		<value name="eSMAIS_Spawn" value="0"/>
 		<value name="eSMAIS_Idle" value="1"/>
 		<value name="eSMAIS_Follow" value="2"/>
