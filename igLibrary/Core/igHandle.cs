@@ -105,4 +105,8 @@ namespace igLibrary.Core
 			return $"{_namespace._string ?? _namespace._hash.ToString("x")}.{_alias._string ?? _alias._hash.ToString("x")}";
 		}
 	}
+
+	public class igHandleList : igTDataList<igHandle> {}
+	// U+1F913
+	public class igSmartHandleList : igHandleList {}
 }

@@ -9,9 +9,11 @@
 
 namespace igLibrary
 {
-	public class CGameEntityData : CEntityData
+	public class CGameEntityData : CActionEntityData
 	{
 		public uint _gameEntityFlags = 512;
+		public igVec3f _angVel;
+		public igVec3f _velocity;
 		public DistanceCullImportance _distanceCullImportance = DistanceCullImportance.kMedium; 
 		public ETeamFilterLayers _collisionLayer = ETeamFilterLayers.eTFL_Entity;
 		public ECharacterCollisionPriority _collisionPriority = ECharacterCollisionPriority.eCCP_None;
@@ -23,6 +25,11 @@ namespace igLibrary
 		public EMobileShadowState _mobileShadowState;
 		public float _lifetime;
 		public float _lifetimeModifier;
+		public float _animStartTime;
+		public igHandle _worldSpaceInteractEffect;
+		public object? _startupPowerup; // IPowerup
+		public float _initialAlpha = 1;
+		public igVec3f _fXColor;
 		public EMemoryPoolID _cachedAssetPool = EMemoryPoolID.MP_MAX_POOL;
 		public EMaterial _material;	//technically a property but that doesn't work well here
 	}

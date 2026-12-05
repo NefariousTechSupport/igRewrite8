@@ -17,6 +17,7 @@ namespace igLibrary
 		public uint _actionEntityFlags = 32;
 		public EEntityTeam _team;
 		public EEntityTeamFaction _teamFaction;
+		public float _activationRadius = 600.0f;
 		public igObject _tags;
 	}
 }

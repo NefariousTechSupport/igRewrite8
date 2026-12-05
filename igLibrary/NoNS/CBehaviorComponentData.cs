@@ -11,10 +11,19 @@ namespace igLibrary
 {
 	public class CBehaviorComponentData : CEntityComponentData
 	{
+		// Seemingly only used on Swap Force
+		public enum ECollisionType
+		{
+			eCT_Capsule,
+			eCT_PlayableCharacter,
+		}
+
 		public string  _behaviorFile;
 		public string  _characterName;
 		public string  _behaviorEventsFile;
 		public string  _startState;
+		public string _collisionOverridePath;
+		public ECollisionType _collisionType;
 		public igObject _eventFilterData;
 		public igObject _handlers;
 	}

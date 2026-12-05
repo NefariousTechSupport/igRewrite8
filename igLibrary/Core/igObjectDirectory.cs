@@ -31,13 +31,16 @@ namespace igLibrary.Core
 		[Obsolete("This exists for the reflection system, do not use.")] public FileType _sourceFileType;
 		[Obsolete("This exists for the reflection system, do not use.")] public int _loadCount;
 		[Obsolete("This exists for the reflection system, do not use.")] public bool _allowMultipleInstances;
+		[Obsolete("This exists for the reflection system, do not use.")] public bool _unloadOnRelease;
 		[Obsolete("This exists for the reflection system, do not use.")] public igObjectList _debugObjects;
+		[Obsolete("This exists for the reflection system, do not use.")] public object? _unresolvedExternals; // igIGXUnresolvedEntryList
 		[Obsolete("This exists for the reflection system, do not use.")] public igObject _thumbnails;
 		[Obsolete("This exists for the reflection system, do not use.")] public igObjectList _createdMetaObjects;
 		[Obsolete("This exists for the reflection system, do not use.")] public igStringRefList _userSpecifiedPaths;
 		public igFileDescriptor _fd;
 		public static Func<string, igName, igBlockingType, igObjectDirectory?> _loadDependencyFunction = igObjectDirectory.LoadDependancyDefault;
 		[Obsolete("This exists for the reflection system, do not use.")] public static object? _assertObjectLifetimesCallback;
+		[Obsolete("This exists for the reflection system, do not use.")] public static igObjectDirectory? _readFileWorkingParentDirectory = null;
 
 
 		/// <summary>

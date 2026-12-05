@@ -11,5 +11,9 @@ using igLibrary.Entity;
 
 namespace igLibrary
 {
-	public class CEntityComponentData : igComponentData{}
+	public class CEntityComponentData : igComponentData
+	{
+		// _isEnabled initially was here in Swap Force but got moved to igComponentData
+		public bool _wasEnabled = true;
+	}
 }

@@ -12,6 +12,7 @@ namespace igLibrary.Entity
 	public class igComponentData : igLibrary.DotNet.Object
 	{
 		public uint _bitfield;
+		// _isEnabled initially was in CEntityComponentData in Swap Force but got moved to here
 		public bool _isEnabled = true;
 		public bool _isThreadSafe;
 	}
