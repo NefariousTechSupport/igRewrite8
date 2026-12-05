@@ -241,10 +241,8 @@ public class MetadataTest
 	private void AssertCorrectEnum(igMetaEnum metaEnum, igMetaObject metaObject, string fieldName)
 	{
 		igMetaField? field = metaObject.GetFieldByName(fieldName);
-		igBitFieldMetaField? bitfieldField = field as igBitFieldMetaField;
+		igEnumMetaField? enumField = field as igEnumMetaField;
 		Assert.NotNull(field);
-		Assert.NotNull(bitfieldField);
-		igEnumMetaField? enumField = bitfieldField._assignmentMetaField as igEnumMetaField;
 		Assert.NotNull(enumField);
 		Assert.Same(metaEnum, enumField._metaEnum);
 	}
@@ -260,10 +258,8 @@ public class MetadataTest
 	private void AssertCorrectEnum(igMetaEnum metaEnum, igCompoundMetaFieldInfo structInfo, string fieldName)
 	{
 		igMetaField? field = structInfo.GetFieldByName(fieldName);
-		igBitFieldMetaField? bitfieldField = field as igBitFieldMetaField;
+		igEnumMetaField? enumField = field as igEnumMetaField;
 		Assert.NotNull(field);
-		Assert.NotNull(bitfieldField);
-		igEnumMetaField? enumField = bitfieldField._assignmentMetaField as igEnumMetaField;
 		Assert.NotNull(enumField);
 		Assert.Same(metaEnum, enumField._metaEnum);
 	}
@@ -279,8 +275,10 @@ public class MetadataTest
 	private void AssertCorrectEnumBitfield(igMetaEnum metaEnum, igMetaObject metaObject, string fieldName)
 	{
 		igMetaField? field = metaObject.GetFieldByName(fieldName);
-		igEnumMetaField? enumField = field as igEnumMetaField;
+		igBitFieldMetaField? bitfieldField = field as igBitFieldMetaField;
 		Assert.NotNull(field);
+		Assert.NotNull(bitfieldField);
+		igEnumMetaField? enumField = bitfieldField._assignmentMetaField as igEnumMetaField;
 		Assert.NotNull(enumField);
 		Assert.Same(metaEnum, enumField._metaEnum);
 	}
@@ -628,7 +626,7 @@ public class MetadataTest
 			igMetaEnum? visualDataBoxComponentDataPriorityEnum = igArkCore.GetMetaEnum("CVisualDataBoxComponentData_EPriority");
 			igMetaObject? juiceOpenMenuMessageClass            = igArkCore.GetObjectMeta("CJuiceOpenMenuMessage");
 			igMetaObject? uiParamsClass                        = igArkCore.GetObjectMeta("CUIParams");
-			igCompoundMetaFieldInfo? uiParamsStruct            = igArkCore.GetCompoundFieldInfo("UIParams");
+			igCompoundMetaFieldInfo? uiParamsStruct            = igArkCore.GetCompoundFieldInfo("UIParamsMetaField");
 			igMetaObject? visualDataBoxClass                   = igArkCore.GetObjectMeta("CVisualDataBox");
 
 			Assert.NotNull(guiManagerPriorityEnum);
