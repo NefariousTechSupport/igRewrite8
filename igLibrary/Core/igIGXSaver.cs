@@ -17,7 +17,7 @@ namespace igLibrary.Core
 {
 	public class igIGXSaver
 	{
-		public enum Error
+		public enum IGXSaverError
 		{
 			Success,
 			XmlSyntaxError,

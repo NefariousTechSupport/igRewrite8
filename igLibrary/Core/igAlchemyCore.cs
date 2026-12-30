@@ -25,7 +25,9 @@ namespace igLibrary.Core
 			Gfx.igGfx.Initialize();
 			
 			igObjectLoader.RegisterClass<igIGZObjectLoader>();
+			igObjectLoader.RegisterClass<igIGXObjectLoader>();
 			igObjectLoader.RegisterClass<CLngObjectLoader>();
+			igObjectLoader.RegisterClass<CMuaObjectLoader>();
 			igObjectLoader.RegisterClass<DotNet.igDotNetMetaOnlyLibraryLoader>();
 
 			igExternalReferenceSystem.Singleton._globalSet.Add("metaobject", new igMetaObjectReferenceResolver());
