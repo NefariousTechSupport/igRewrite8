@@ -38539,4 +38539,13 @@
 			<metafield type="igUnsignedIntMetaField" offset="0x0138" name="_CVfxGroundBoltCount" requiredAlignment="4" default="32"/>
 		</metafields>
 	</metaobject>
+	<metaobject type="igMetaObject" refname="igPeachesAlias" basetype="igObject">
+		<metafields>
+			<metafield type="igStringMetaField" offset="0x0008" name="_realName" construct="false" destruct="true" reconstruct="false" refCounted="true"/>
+			<metafield type="igStringMetaField" offset="0x000C" name="_aliasName" construct="false" destruct="true" reconstruct="false" refCounted="true"/>
+		</metafields>
+	</metaobject>
+	<metaobject type="igMetaObject" refname="igPeachesAliasList" basetype="igObjectList">
+		<objectlist elementtype="igPeachesAlias"/>
+	</metaobject>
 </metaobjects>

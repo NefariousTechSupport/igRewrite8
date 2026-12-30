@@ -724,4 +724,54 @@ public class MetadataTest
 			AssertCorrectEnum(networkEventMenuEnum,        networkEventMenuClass,        "_eventType");
 		}
 	}
+
+
+
+	/// <summary>
+	/// Define missing metadata that still gets referenced
+	/// </summary>
+	[Fact]
+	public void SwapForcePeachesAliasTests()
+	{
+		// Peaches is related to debugging hence it was stripped, but IGZs still
+		// can reference it
+
+		igArkCore.ReadFromXmlFile(igArkCore.EGame.EV_SkylandersSwapForce);
+
+		// igPeachesAlias
+
+		igMetaObject? peachesAliasClass = igArkCore.GetObjectMeta("igPeachesAlias");
+		Assert.NotNull(peachesAliasClass);
+		Assert.NotNull(peachesAliasClass._parent);
+		Assert.Equal(nameof(igObject), peachesAliasClass._parent._name);
+		Assert.Equal(2, peachesAliasClass._metaFields.Count);
+		Assert.Equal("_realName",  peachesAliasClass._metaFields[0]._fieldName);
+		Assert.Equal("_aliasName", peachesAliasClass._metaFields[1]._fieldName);
+		Assert.True(peachesAliasClass._metaFields[0]._offset < peachesAliasClass._metaFields[1]._offset);
+		Assert.IsType<igStringMetaField>(peachesAliasClass._metaFields[0]);
+		Assert.IsType<igStringMetaField>(peachesAliasClass._metaFields[1]);
+
+		Assert.False(((igStringMetaField)peachesAliasClass._metaFields[0])._construct);
+		Assert.True( ((igStringMetaField)peachesAliasClass._metaFields[0])._destruct);
+		Assert.False(((igStringMetaField)peachesAliasClass._metaFields[0])._reconstruct);
+		Assert.True(( (igStringMetaField)peachesAliasClass._metaFields[0])._refCounted);
+
+		Assert.False(((igStringMetaField)peachesAliasClass._metaFields[1])._construct);
+		Assert.True( ((igStringMetaField)peachesAliasClass._metaFields[1])._destruct);
+		Assert.False(((igStringMetaField)peachesAliasClass._metaFields[1])._reconstruct);
+		Assert.True(( (igStringMetaField)peachesAliasClass._metaFields[1])._refCounted);
+
+		igMetaObject? peachesAliasList = igArkCore.GetObjectMeta("igPeachesAliasList");
+		Assert.NotNull(peachesAliasList);
+		Assert.NotNull(peachesAliasList._parent);
+		Assert.Equal(nameof(igObjectList), peachesAliasList._parent._name);
+		Assert.Equal(peachesAliasList._metaFields.Count, peachesAliasList._parent._metaFields.Count);
+
+		igMetaField? dataField = peachesAliasList.GetFieldByName("_data");
+		Assert.NotNull(dataField);
+
+		Assert.IsType<igMemoryRefMetaField>(dataField);
+		Assert.IsType<igObjectRefMetaField>(((igMemoryRefMetaField)dataField)._memType);
+		Assert.Equal(peachesAliasClass, ((igObjectRefMetaField)((igMemoryRefMetaField)dataField)._memType)._metaObject);
+	}
 }
