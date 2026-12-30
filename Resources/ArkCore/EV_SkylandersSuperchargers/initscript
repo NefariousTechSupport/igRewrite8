@@ -1,6 +1,9 @@
 [engine_type]
 AlchemyLaboratory
 
+[pkg_type]
+IgzStringRefList
+
 [loose_pak_lab]
 
 app:/archives/loosefiles.pak

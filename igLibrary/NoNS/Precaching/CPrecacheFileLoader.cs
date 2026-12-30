@@ -23,6 +23,7 @@ namespace igLibrary
 			FullPackage,
 			LoosePackage,
 			EngineType,
+			PkgType,
 			Noop
 		};
 
@@ -51,6 +52,7 @@ namespace igLibrary
 			{ "loose_pak_lab",                   new(LoaderTask.LoosePak,                  LoaderTask.LoosePak                  ) },
 			{ "full_package_lab",                new(LoaderTask.FullPackage,               LoaderTask.Noop                      ) },
 			{ "engine_type",                     new(LoaderTask.EngineType,                LoaderTask.EngineType                ) },
+			{ "pkg_type",                        new(LoaderTask.PkgType,                   LoaderTask.PkgType                   ) },
 		};
 
 		private static readonly Dictionary<string, Func<string>> _envLookup = new Dictionary<string, Func<string>>()
@@ -197,18 +199,27 @@ namespace igLibrary
 					igFileContext.Singleton.LoadArchive($"app:/archives/{Path.GetFileName(line)}.pak");
 					break;
 				case LoaderTask.EngineType:
-					if (igRegistry.GetRegistry()._engineType != EngineType.None)
-					{
-						Logging.Warn("Engine type mentioned several times, this is bad");
-					}
-					if (!Enum.TryParse(line, out igRegistry.GetRegistry()._engineType))
-					{
-						Logging.Error("Engine type is invalid, this is bad, terminating");
-						throw new Exception("Engine type is invalid, this is bad, terminating");
-					}
+					TryParseEnum(task, line, ref igRegistry.GetRegistry()._engineType, EngineType.None);
+					break;
+				case LoaderTask.PkgType:
+					TryParseEnum(task, line, ref igRegistry.GetRegistry()._pkgType,    PkgType.None);
 					break;
 				case LoaderTask.Noop:
 					break;
+			}
+		}
+
+		private static void TryParseEnum<TEnum>(LoaderTask type, string line, ref TEnum value, TEnum uninitialised) where TEnum : struct
+		{
+			if (!Equals(value, uninitialised))
+			{
+				Logging.Warn("{0} mentioned several times, this is bad", type);
+			}
+
+			if (!Enum.TryParse<TEnum>(line, out value))
+			{
+				Logging.Error("{0} is invalid, this is bad, terminating", type);
+				throw new Exception($"{type} is invalid, this is bad, terminating");
 			}
 		}
 	}	
