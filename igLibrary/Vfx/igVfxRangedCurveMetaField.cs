@@ -7,6 +7,7 @@
 */
 
 
+using System.Diagnostics;
 using igLibrary.Core;
 
 namespace igLibrary.Vfx
@@ -16,16 +17,12 @@ namespace igLibrary.Vfx
 		public override object? ReadIGZField(igIGZLoader loader)
 		{
 			igVfxRangedCurve data = new igVfxRangedCurve();
-			for(int i = 0; i < 5; i++)
+			uint start = loader._stream.Tell();
+			uint keyframeSize = igVfxCurveKeyframeMetaField._MetaField.GetSize(loader._platform);
+			for (int i = 0; i < data._keyframes.Length; i++)
 			{
-				data._keyframes[i]._range = loader._stream.ReadSingle();
-				data._keyframes[i]._linear = loader._stream.ReadBoolean();
-				data._keyframes[i]._x = loader._stream.ReadSByte();
-				data._keyframes[i]._y = loader._stream.ReadSByte();
-				data._keyframes[i]._variance = loader._stream.ReadSByte();
-				data._keyframes[i]._data1 = loader._stream.ReadSByte();
-				data._keyframes[i]._data2 = loader._stream.ReadSByte();
-				loader._stream.Seek(2, SeekOrigin.Current);
+				loader._stream.Seek(start + keyframeSize * i);
+				data._keyframes[i] = (igVfxCurveKeyframe)igVfxCurveKeyframeMetaField._MetaField.ReadIGZField(loader)!;
 			}
 			data._modulationHelper = (igVfxModulationHelper)igVfxModulationHelperMetaField._MetaField.ReadIGZField(loader)!;
 			data._field_0x50       = loader._stream.ReadUInt16();
@@ -34,17 +31,13 @@ namespace igLibrary.Vfx
 		}
 		public override void WriteIGZField(igIGZSaver saver, igIGZSaver.SaverSection section, object? value)
 		{
-			igVfxRangedCurve data = (igVfxRangedCurve)value;
-			for(int i = 0; i < 5; i++)
+			igVfxRangedCurve data = (igVfxRangedCurve)value!;
+			uint start = section._sh.Tell();
+			uint keyframeSize = igVfxCurveKeyframeMetaField._MetaField.GetSize(saver._platform);
+			for (int i = 0; i < data._keyframes.Length; i++)
 			{
-				section._sh.WriteSingle(data._keyframes[i]._range);
-				section._sh.WriteBoolean(data._keyframes[i]._linear);
-				section._sh.WriteSByte(data._keyframes[i]._x);
-				section._sh.WriteSByte(data._keyframes[i]._y);
-				section._sh.WriteSByte(data._keyframes[i]._variance);
-				section._sh.WriteSByte(data._keyframes[i]._data1);
-				section._sh.WriteSByte(data._keyframes[i]._data2);
-				section._sh.Seek(2, SeekOrigin.Current);
+				section._sh.Seek(start + keyframeSize * i);
+				igVfxCurveKeyframeMetaField._MetaField.WriteIGZField(saver, section, data._keyframes[i]);
 			}
 
 			igVfxModulationHelperMetaField._MetaField.WriteIGZField(saver, section, data._modulationHelper);
@@ -54,7 +47,18 @@ namespace igLibrary.Vfx
 
 		}
 		public override uint GetAlignment(IG_CORE_PLATFORM platform) => 0x04;
-		public override uint GetSize(IG_CORE_PLATFORM platform) => 0x54;
+		public override uint GetSize(IG_CORE_PLATFORM platform)
+		{
+			igCompoundMetaFieldInfo? curveKeyframeInfo = igVfxCurveKeyframeMetaField._MetaField._compoundFieldInfo;
+			igCompoundMetaFieldInfo? modulationHelperInfo = igVfxModulationHelperMetaField._MetaField._compoundFieldInfo;
+			Debug.Assert(curveKeyframeInfo != null);
+			Debug.Assert(modulationHelperInfo != null);
+
+			curveKeyframeInfo.CalculateOffsetForPlatform(platform);
+			modulationHelperInfo.CalculateOffsetForPlatform(platform);
+
+			return curveKeyframeInfo._sizes[platform] * 5u + modulationHelperInfo._sizes[platform] + sizeof(ushort) * 2u;
+		}
 		public override object? GetDefault(igMemoryPool pool) => new igVfxRangedCurve();
 		public override Type GetOutputType() => typeof(igVfxRangedCurve);
 
