@@ -179,6 +179,7 @@ namespace igLibrary.Core
 			_archiveHeader._version = sh.ReadUInt32();
 			switch(_archiveHeader._version)
 			{
+				case 0x0A:
 				case 0x0B:
 					_archiveHeader._tocSize = sh.ReadUInt32();
 					_archiveHeader._numFiles = sh.ReadUInt32();
@@ -217,19 +218,25 @@ namespace igLibrary.Core
 				sh.Seek(_archiveHeader._nameTableOffset + sh.ReadUInt32());
 				string name1 = sh.ReadString();
 
-				string? name2 = null;
-				if(_archiveHeader._version >= 0x0A)
+				string name2 = string.Empty;
+				if (_archiveHeader._version >= 0x0B)
 				{
 					name2 = sh.ReadString();
 				}
-				if(_archiveHeader._version >= 0x08)
+
+				if (_archiveHeader._version >= 0x08)
 				{
 					_files[i]._modificationTime = sh.ReadUInt32();
 				}
+
 				if(_archiveHeader._version >= 0x0B)
 				{
 					_files[i]._name = name1;
 					_files[i]._logicalName = name2;
+				}
+				else if (_archiveHeader._version == 0x0A)
+				{
+					_files[i]._logicalName = name1;
 				}
 				else
 				{
@@ -367,16 +374,16 @@ namespace igLibrary.Core
 				sh.WriteUInt32(currentOffset - (uint)_archiveHeader._nameTableOffset);
 				sh.Seek(currentOffset);
 
-				if(_archiveHeader._version <= 0x08)
+				// Note that version 9 has never been observed
+				if (_archiveHeader._version <= 0x08)
 				{
 					sh.WriteString(_files[i]._name);
 				}
-				else if(_archiveHeader._version == 0x0A)
+				else if (_archiveHeader._version <= 0x0A)
 				{
 					sh.WriteString(_files[i]._logicalName);
-					sh.WriteString(_files[i]._name);
 				}
-				else
+				else if (_archiveHeader._version >= 0x0B)
 				{
 					sh.WriteString(_files[i]._name);
 					sh.WriteString(_files[i]._logicalName);
@@ -401,6 +408,7 @@ namespace igLibrary.Core
 			sh.Seek(0x08);
 			switch(_archiveHeader._version)
 			{
+				case 0x0A:
 				case 0x0B:
 					sh.WriteUInt32(_archiveHeader._tocSize);
 					sh.WriteUInt32(_archiveHeader._numFiles);
@@ -522,6 +530,7 @@ namespace igLibrary.Core
 		{
 			switch(_archiveHeader._version)
 			{
+				case 0x0A: return 0x10;
 				case 0x0B: return 0x10;
 				default: throw new NotSupportedException($"IGA version {_archiveHeader._version} is unsupported");
 			}
@@ -537,6 +546,7 @@ namespace igLibrary.Core
 		{
 			switch(_archiveHeader._version)
 			{
+				case 0x0A: return 0x38;
 				case 0x0B: return 0x38;
 				default: throw new NotSupportedException($"IGA version {_archiveHeader._version} is unsupported");
 			}
