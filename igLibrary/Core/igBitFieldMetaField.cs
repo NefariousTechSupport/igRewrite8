@@ -7,6 +7,7 @@
 */
 
 
+using System.Diagnostics;
 using System.Reflection;
 
 namespace igLibrary.Core
@@ -62,7 +63,14 @@ namespace igLibrary.Core
 		/// <exception cref="NotImplementedException">Thrown when there's an unimplemented bitfield type</exception>
 		public override object? ReadIGZField(igIGZLoader loader)
 		{
-			ulong storage = (ulong)Convert.ChangeType(_storageMetaField.ReadIGZField(loader), typeof(ulong));
+			object? rawStorage = _storageMetaField.ReadIGZField(loader);
+			Debug.Assert(rawStorage != null);
+			if (rawStorage is sbyte || rawStorage is short || rawStorage is int || rawStorage is long)
+			{
+				rawStorage = (ulong)unchecked((long)Convert.ChangeType(rawStorage, typeof(long)));
+			}
+			ulong storage = (ulong)Convert.ChangeType(rawStorage, typeof(ulong));
+
 			storage = (storage >> (int)_shift) & (0xFFFFFFFFFFFFFFFF >> (int)(64 - _bits));
 
 			if(_assignmentMetaField is igUnsignedIntMetaField)		return unchecked((uint)storage);
