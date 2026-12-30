@@ -35,6 +35,14 @@ namespace igLibrary.Core
 			_count++;
 			return item;
 		}
+
+
+		object? IigDataList.Append(object? item)
+		{
+			return Append((T)item!);
+		}
+
+
 		public void Remove(int index)
 		{
 			if(index >= _count) throw new IndexOutOfRangeException($"Index {index} is out of bounds");
@@ -60,7 +68,7 @@ namespace igLibrary.Core
 			return _data.GetType().GenericTypeArguments[0];
 		}
 
-		public object GetObject(int index)
+		public object? GetObject(int index)
 		{
 			return this[index];
 		}
@@ -101,8 +109,9 @@ namespace igLibrary.Core
 		public Type GetMemoryType();
 		public IigMemory GetData();
 		public void SetData(IigMemory data);
-		public object GetObject(int index);
+		public object? GetObject(int index);
 		public void SetObject(int index, object data);
+		public object? Append(object? item);
 	}
 
 	public class igDataList : igTDataList<byte> {}
