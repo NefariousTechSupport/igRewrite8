@@ -11,7 +11,7 @@ namespace igLibrary.Core
 {
 	public class igReferenceResolverSet : Dictionary<string, igReferenceResolver>		//INHERITS FROM igStringObjectHashTable
 	{
-		public void MakeReference(igObject reference, igReferenceResolverContext ctx, out igHandleName handleName)
+		public void MakeReference(igObject reference, igReferenceResolverContext? ctx, out igHandleName handleName)
 		{
 			string key = string.Empty;
 
