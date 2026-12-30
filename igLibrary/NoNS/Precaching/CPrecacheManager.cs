@@ -8,6 +8,7 @@
 
 
 using System.Text;
+using System.Xml;
 using igLibrary.Gfx;
 
 namespace igLibrary
@@ -52,6 +53,7 @@ namespace igLibrary
 			RegisterResourcePrecacher(          "igx_file", new CIgFilePrecacher());
 			RegisterResourcePrecacher("material_instances", new CMaterialPrecacher());
 			RegisterResourcePrecacher(      "igx_entities", new CEntityPrecacher());
+			RegisterResourcePrecacher(     "juice_project", new CGuiProjectPrecacher());
 			RegisterResourcePrecacher(       "gui_project", new CGuiProjectPrecacher());
 			RegisterResourcePrecacher(              "font", new CFontPrecacher());
 			RegisterResourcePrecacher(         "lang_file", new CLanguageFilePrecacher());
@@ -97,39 +99,76 @@ namespace igLibrary
 			//CEntityPrecacher._currentlyLoadingZone = _currentlyLoadingZone;
 			CResourcePrecacher.mDestMemoryPoolId = poolID;
 
-			if(!packagePath.StartsWith("packages"))
+			string pkgNamePrefix;
+			string pkgNameSuffix;
+			switch (igRegistry.GetRegistry()._pkgType)
 			{
-				packagePath = "packages/" + packagePath;
+				case PkgType.Xmlb:
+					pkgNamePrefix = "packages/";
+					pkgNameSuffix = ".pkgb";
+					break;
+				case PkgType.IgzStringRefList:
+				default:
+					pkgNamePrefix = "packages/";
+					pkgNameSuffix = "_pkg.igz";
+					break;
 			}
-			if(!packagePath.EndsWith("_pkg.igz"))
+			if (!packagePath.StartsWith(pkgNamePrefix))
 			{
-				packagePath += "_pkg.igz";
+				packagePath = pkgNamePrefix + packagePath;
+			}
+			if (!packagePath.EndsWith(pkgNameSuffix))
+			{
+				packagePath += pkgNameSuffix;
 			}
 
-			if(IsPackageCached(packagePath, poolID)) return true;
+			if (IsPackageCached(packagePath, poolID)) return true;
 
-			CArchive.Open(Path.GetFileNameWithoutExtension(packagePath.ReplaceEnd("_pkg.igz", "")), out igArchive? arc, EMemoryPoolID.MP_TEMPORARY, 0);
+			CArchive.Open(Path.GetFileNameWithoutExtension(packagePath.ReplaceEnd(pkgNameSuffix, "")), out igArchive? arc, EMemoryPoolID.MP_TEMPORARY, 0);
 
-			igObjectDirectory? pkgDir = igObjectStreamManager.Singleton.Load(packagePath);
-			if(pkgDir == null)
+			if (arc == null)
 			{
-				CArchive.Close(arc);
 				return false;
 			}
-			igStringRefList list = (igStringRefList)pkgDir._objectList[0];
-			CleanupDeadRules();
-			for(int i = 0; i < list._count; i += 2)
+
+			if (igRegistry.GetRegistry()._pkgType == PkgType.IgzStringRefList)
 			{
-				_packageName = packagePath;
-				string type = list[i];
-				string file = list[i+1];
-				if(_resourcePrecacherLookup.TryGetValue(type, out CResourcePrecacher precacher))
+				igObjectDirectory? pkgDir = igObjectStreamManager.Singleton.Load(packagePath);
+				if(pkgDir == null)
 				{
-					precacher.Precache(file);
+					CArchive.Close(arc);
+					return false;
 				}
-				else
+				igStringRefList list = (igStringRefList)pkgDir._objectList[0];
+				CleanupDeadRules();
+				_packageName = packagePath;
+				for(int i = 0; i < list._count; i += 2)
 				{
-					throw new NotImplementedException($"file type {type} has no registered loader");
+					LoadItem(list[i], list[i+1]);
+				}
+			}
+			else if (igRegistry.GetRegistry()._pkgType == PkgType.Xmlb)
+			{
+				XmlbFile xmlbPkg = new XmlbFile();
+				XmlDocument? pkgDoc = xmlbPkg.ReadFile(packagePath);
+
+				if (pkgDoc == null)
+				{
+					CArchive.Close(arc);
+					return false;
+				}
+
+				XmlNode? rootNode = pkgDoc.FirstChild;
+				if (rootNode is not XmlElement rootElement || rootElement.Name != "packagedef")
+				{
+					CArchive.Close(arc);
+					return false;
+				}
+
+				_packageName = packagePath;
+				foreach (XmlElement item in rootElement.ChildNodes)
+				{
+					LoadItem(item.Name, item.GetAttribute("filename"));
 				}
 			}
 
@@ -137,6 +176,21 @@ namespace igLibrary
 
 			return true;
 		}
+
+
+		private void LoadItem(in string type, in string file)
+		{
+			if (_resourcePrecacherLookup.TryGetValue(type, out CResourcePrecacher precacher))
+			{
+				precacher.Precache(file);
+			}
+			else
+			{
+				throw new NotImplementedException($"file type {type} has no registered loader");
+			}
+
+		}
+
 		public void CleanupDeadRules()
 		{
 
