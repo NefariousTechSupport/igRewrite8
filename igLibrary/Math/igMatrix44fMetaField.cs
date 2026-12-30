@@ -110,26 +110,26 @@ namespace igLibrary.Math
 		public override bool SetMemoryFromString(ref object? target, string input)
 		{
 			string[] floats = input.Replace(" ", string.Empty).Split(',');
-			if (floats.Length != 4) return false;
+			if (floats.Length != 16) return false;
 
 			igMatrix44f tempTarget;
 
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m11)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m12)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m13)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m14)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m21)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m22)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m23)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m24)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m31)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m32)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m33)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m34)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m41)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m42)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m43)) return false;
-			if (!float.TryParse(floats[0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m44)) return false;
+			if (!float.TryParse(floats[ 0], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m11)) return false;
+			if (!float.TryParse(floats[ 1], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m12)) return false;
+			if (!float.TryParse(floats[ 2], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m13)) return false;
+			if (!float.TryParse(floats[ 3], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m14)) return false;
+			if (!float.TryParse(floats[ 4], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m21)) return false;
+			if (!float.TryParse(floats[ 5], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m22)) return false;
+			if (!float.TryParse(floats[ 6], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m23)) return false;
+			if (!float.TryParse(floats[ 7], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m24)) return false;
+			if (!float.TryParse(floats[ 8], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m31)) return false;
+			if (!float.TryParse(floats[ 9], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m32)) return false;
+			if (!float.TryParse(floats[10], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m33)) return false;
+			if (!float.TryParse(floats[11], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m34)) return false;
+			if (!float.TryParse(floats[12], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m41)) return false;
+			if (!float.TryParse(floats[13], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m42)) return false;
+			if (!float.TryParse(floats[14], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m43)) return false;
+			if (!float.TryParse(floats[15], Localisation.kENNumberStyles, Localisation.kENCultureInfo, out tempTarget._m44)) return false;
 
 			target = tempTarget;
 
