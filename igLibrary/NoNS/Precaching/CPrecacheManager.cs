@@ -53,7 +53,6 @@ namespace igLibrary
 			RegisterResourcePrecacher(          "igx_file", new CIgFilePrecacher());
 			RegisterResourcePrecacher("material_instances", new CMaterialPrecacher());
 			RegisterResourcePrecacher(      "igx_entities", new CEntityPrecacher());
-			RegisterResourcePrecacher(     "juice_project", new CGuiProjectPrecacher());
 			RegisterResourcePrecacher(       "gui_project", new CGuiProjectPrecacher());
 			RegisterResourcePrecacher(              "font", new CFontPrecacher());
 			RegisterResourcePrecacher(         "lang_file", new CLanguageFilePrecacher());
@@ -69,6 +68,15 @@ namespace igLibrary
 			RegisterResourcePrecacher(           "navmesh", new CNavMeshPrecacher());
 			RegisterResourcePrecacher(            "script", new CScriptPrecacher());
 			//...
+
+			// Renamed to igx_file after SSF
+			RegisterResourcePrecacher("igx_resident", new CIgFilePrecacher());
+			// Renamed to gui_project after SSF
+			RegisterResourcePrecacher("juice_project", new CGuiProjectPrecacher());
+			// Deprecated after SSF due to dropping xmlb support
+			RegisterResourcePrecacher("xml_resident", new XmlbPrecacher());
+			// This feels like some hack that VV did in swap force
+			RegisterResourcePrecacher("CToyData", new CIgFilePrecacher());
 
 			_packagesPerPool = new igVector<igVector<string>>();
 			_packagesPerPool.SetCapacity((int)EMemoryPoolID.MP_MAX_POOL);
