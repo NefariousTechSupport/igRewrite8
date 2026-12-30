@@ -9,6 +9,7 @@
 
 using System.Reflection.Emit;
 using System.Reflection;
+using System.Diagnostics;
 
 namespace igLibrary.Core
 {
@@ -122,6 +123,8 @@ namespace igLibrary.Core
 	{
 		public List<igMetaField> _fieldList = new List<igMetaField>();
 		public igMetaFieldPlatformInfo _platformInfo;
+		public Dictionary<IG_CORE_PLATFORM, ushort> _sizes = new Dictionary<IG_CORE_PLATFORM, ushort>();
+		public Dictionary<IG_CORE_PLATFORM, ushort> _alignments = new Dictionary<IG_CORE_PLATFORM, ushort>();
 		public Type _vTablePointer;
 		private bool _beganTypeDeclaration = false;
 		private bool _beganTypeDefiniton = false;
@@ -218,8 +221,14 @@ namespace igLibrary.Core
 		}
 		public void CalculateOffsetForPlatform(IG_CORE_PLATFORM platform)
 		{
+			if (_sizes.ContainsKey(platform))
+			{
+				return;
+			}
+
 			igMetaField[] metaFieldsByOffset = _fieldList.OrderBy(x => x._offset).ToArray();
 			ushort currentOffset = 0;
+			uint alignment = 0;
 			for(int i = 0; i < metaFieldsByOffset.Length; i++)
 			{
 				if(metaFieldsByOffset[i] is igStaticMetaField) continue;
@@ -236,11 +245,16 @@ namespace igLibrary.Core
 				}
 
 				Align(ref currentOffset, metaFieldsByOffset[i].GetAlignment(platform));
+				alignment = System.Math.Max(alignment, metaFieldsByOffset[i].GetAlignment(platform));
 
 				metaFieldsByOffset[i]._offsets.Add(platform, currentOffset);
 
 				currentOffset += (ushort)metaFieldsByOffset[i].GetSize(platform);
 			}
+
+			Align(ref currentOffset, alignment);
+			_sizes.Add(platform, currentOffset);
+			_alignments.Add(platform, (ushort)alignment);
 		}
 		public override igMetaField? GetFieldByName(string name)
 		{
