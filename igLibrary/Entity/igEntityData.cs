@@ -9,7 +9,9 @@
 
 namespace igLibrary.Entity
 {
-	public class igEntityData : igObject
+	// inherits from igDynamicObject in SSF and inherits from igObject after SSF.
+	// just always inherit from igDynamicObject
+	public class igEntityData : igDynamicObject
 	{
 		public igObject _componentData;
 		public float _scale;
