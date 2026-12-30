@@ -259,7 +259,11 @@ namespace igCauldron3
 			igArchiveList archives = igFileContext.Singleton._archiveManager._archiveList;
 
 			igFileContext.Singleton.FileList(Path.Combine(igFileContext.Singleton._root, "archives"), out igStringRefList realFiles, igBlockingType.kMayBlock, igFileWorkItem.Priority.kPriorityNormal);
-			igFileContext.Singleton.FileList(igFileContext.Singleton._archiveManager._patchArchives[0]._path, out igStringRefList virtualFiles, igBlockingType.kMayBlock, igFileWorkItem.Priority.kPriorityNormal);
+			igStringRefList virtualFiles = new igStringRefList();
+			if (igFileContext.Singleton._archiveManager._patchArchives._count > 0)
+			{
+				igFileContext.Singleton.FileList(igFileContext.Singleton._archiveManager._patchArchives[0]._path, out virtualFiles, igBlockingType.kMayBlock, igFileWorkItem.Priority.kPriorityNormal);
+			}
 
 			igStringRefList files = new igStringRefList();
 			files.SetCapacity(realFiles._capacity + virtualFiles._count);
