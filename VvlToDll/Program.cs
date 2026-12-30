@@ -78,11 +78,6 @@ VvlToDll -gp <base game folder> -up <update.pak> -od <output directory> -p <plat
 				Console.WriteLine("Missing game path");
 				return;
 			}
-			if(updatePath == null)
-			{
-				Console.WriteLine("Missing update path");
-				return;
-			}
 			if(outputDir == null)
 			{
 				Console.WriteLine("Missing output directory");
@@ -101,12 +96,21 @@ VvlToDll -gp <base game folder> -up <update.pak> -od <output directory> -p <plat
 
 			igRegistry.GetRegistry()._platform = platform;
 			igRegistry.GetRegistry()._gfxPlatform = igGfx.GetGfxPlatformFromCore(platform);
+
 			igArkCore.ReadFromXmlFile(game);
+
 			ArkDllExport.Create(outputDir);
+
 			igAlchemyCore.InitializeSystems();
+
 			VvlPackagePrecacher.Intialize();
+
 			igFileContext.Singleton.Initialize(gamePath);
-			igFileContext.Singleton.InitializeUpdate(updatePath);
+			if (updatePath != null)
+			{
+				igFileContext.Singleton.InitializeUpdate(updatePath);
+			}
+
 			Logging.Mode = Logging.LoggingMode.Console;
 
 			CPrecacheFileLoader.LoadInitScript(game, false);

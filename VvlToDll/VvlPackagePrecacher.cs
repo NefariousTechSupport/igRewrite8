@@ -51,6 +51,20 @@ namespace igLibrary
 			RegisterResourcePrecacher(manager,      "hkc_character", new CDoNothingPrecacher());
 			RegisterResourcePrecacher(manager,            "navmesh", new CDoNothingPrecacher());
 			RegisterResourcePrecacher(manager,             "script", new CScriptPrecacher());
+
+			// Renamed to igx_file after SSF
+			RegisterResourcePrecacher(manager, "igx_resident", new CIgFilePrecacher());
+			// Renamed to gui_project after SSF
+			RegisterResourcePrecacher(manager, "juice_project", new CGuiProjectPrecacher());
+			// Deprecated after SSF due to dropping xmlb support
+			RegisterResourcePrecacher(manager, "xml_resident", new XmlbPrecacher());
+			// This feels like some hack that VV did in swap force
+			RegisterResourcePrecacher(manager, "CToyData", new CIgFilePrecacher());
+			RegisterResourcePrecacher(manager, "combat_is", new CDoNothingPrecacher());
+			RegisterResourcePrecacher(manager, "bigconvmap", new CDoNothingPrecacher());
+			RegisterResourcePrecacher(manager, "map_model", new CDoNothingPrecacher());
+			RegisterResourcePrecacher(manager, "xml", new CDoNothingPrecacher());
+			RegisterResourcePrecacher(manager, "include", new CDoNothingPrecacher());
 		}
 
 
