@@ -45,6 +45,7 @@ namespace igLibrary
 		public bool _initialized;
 		public bool _dirty;
 		public bool _triedLoad;
+		public bool _usesVisemes;
 	}
 
 	public class CSubSoundList : igTObjectList<CSubSound> {}

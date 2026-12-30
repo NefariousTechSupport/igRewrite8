@@ -47,7 +47,7 @@ namespace igLibrary
 		public float _coneOutsideLevel;
 		public float _delayRandomnessRange;
 		public CSpeakerVolumes _speakerVolumes;
-		public CSoundHandleList _additionalSoundsToPlay;
+		public object? _additionalSoundsToPlay; // This is either a CSoundHandleList or a CSoundHandleOrNameList
 		public igHandle _nextSound;
 		public bool _edcSynced;
 		public bool _movieSynced;
@@ -61,6 +61,7 @@ namespace igLibrary
 		public EPlayFeature _playFeature;
 		public bool _useDuckingGainDirectly;
 		public bool _duckingInverted;
+		public bool _canBeDucked;
 		public ESound3dBehavior _threeDBehavior;
 		public bool _streaming;
 		public bool _playingAdditionalSounds;

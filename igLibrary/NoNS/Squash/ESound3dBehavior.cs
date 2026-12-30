@@ -11,9 +11,10 @@ namespace igLibrary
 {
 	public enum ESound3dBehavior : int
 	{
-		eS3B_2d = 0,
-		eS3B_attenuation = 1,
-		eS3B_3dMono = 2,
-		eS3B_3dStereo = 3,
+		eS3B_Invalid = 0,
+		eS3B_2d = 1,
+		eS3B_attenuation = 2,
+		eS3B_3dMono = 3,
+		eS3B_3dStereo = 4,
 	}
 }
