@@ -31,9 +31,9 @@ namespace igLibrary
 		public string _fileName;
 		public CompressionFormat _format;
 		public float _volume;
-		public ushort _sampleRate;
-		public sbyte _quality;
-		public sbyte _channelCount;
+		public int _sampleRate;   // becomes a ushort after SSF
+		public int _quality;      // becomes a sbyte after SSF
+		public int _channelCount; // becomes a sbyte after SSF
 		public bool _looping;
 		public uint _externalBufferSize;
 		public uint _externalDecodeBufferSamples;
