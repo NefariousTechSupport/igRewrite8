@@ -12,6 +12,13 @@ namespace igLibrary.Vfx
 	public struct igRangedQuadratic
 	{
 		//no idea
-		public byte[] _data; // 0x20 bytes long
+		public float _field0x00;
+		public float _field0x04;
+		public float _field0x08;
+		public float _field0x0C;
+		public float _field0x10;
+		public float _field0x14;
+		public float _field0x18;
+		public float _field0x1C;
 	}
 }
