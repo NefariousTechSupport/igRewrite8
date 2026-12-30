@@ -73,6 +73,22 @@ namespace igLibrary.Core
 			if(namedExternal) section._sh.WriteUInt32(0x80000000u | (uint)handleIndex);
 			else              section._sh.WriteUInt32((uint)handleIndex);
 		}
+
+
+		/// <summary>
+		/// Writes a field to an IGX file
+		/// </summary>
+		/// <param name="refname">The refname of the current object being written</param>
+		/// <param name="saver">The IGX to write the data to</param>
+		/// <param name="value">The value to write</param>
+		/// <param name="attributeName">Overridable attrbute name, specify null for the default</param>
+		public override void WriteIGXField(string refname, igIGXSaver saver, object? value, string? attributeName = null)
+		{
+			igHandle? handle = (igHandle?)value;
+			saver.Document.WriteAttributeString(attributeName ?? "ref", handle?.ToString() ?? "null");
+		}
+
+
 		public override Type GetOutputType() => typeof(igHandle);
 
 

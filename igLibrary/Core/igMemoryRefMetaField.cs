@@ -141,6 +141,21 @@ namespace igLibrary.Core
 			}
 
 		}
+
+
+		/// <summary>
+		/// Writes a field to an IGX file
+		/// </summary>
+		/// <param name="refname">The refname of the current object being written</param>
+		/// <param name="saver">The IGX to write the data to</param>
+		/// <param name="value">The value to write</param>
+		/// <param name="attributeName">Overridable attrbute name, specify null for the default</param>
+		public override void WriteIGXField(string refname, igIGXSaver saver, object? value, string? attributeName = null)
+		{
+			throw new NotImplementedException();
+		}
+
+
 		public override Type GetOutputType()
 		{
 			return typeof(igMemory<>).MakeGenericType(_memType.GetOutputType());

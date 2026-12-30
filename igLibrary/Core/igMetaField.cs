@@ -7,6 +7,7 @@
 */
 
 
+using System.Diagnostics;
 using System.Reflection;
 
 namespace igLibrary.Core
@@ -295,6 +296,37 @@ namespace igLibrary.Core
 		/// <param name="section">The section of the igz to write the data to, at the correct offset</param>
 		/// <param name="value">The value to write</param>
 		public abstract void WriteIGZField(igIGZSaver saver, igIGZSaver.SaverSection section, object? value);// => throw new NotImplementedException();
+
+
+		/// <summary>
+		/// Whether or not an IGX value should be written
+		/// </summary>
+		/// <param name="value">The value to write</param>
+		public virtual bool ShouldWriteIGXField(object? value)
+		{
+			// Currently just always return true, may be overridden in base
+			// classes
+			return true;
+		}
+
+
+		/// <summary>
+		/// Writes a field to an IGX file
+		/// </summary>
+		/// <param name="refname">The refname of the current object being written</param>
+		/// <param name="saver">The IGX to write the data to</param>
+		/// <param name="value">The value to write</param>
+		/// <param name="attributeName">Overridable attrbute name, specify null for the default</param>
+		public virtual void WriteIGXField(string refname, igIGXSaver saver, object? value, string? attributeName = null)
+		{
+			// Overridable in other classes, make sure you know what you're
+			// looking at the right implementation. This one just implements
+			// some value types other than float and double
+
+			Debug.Assert(value != null);
+
+			saver.Document.WriteAttributeString(attributeName ?? "value", value.ToString());
+		}
 
 
 		/// <summary>

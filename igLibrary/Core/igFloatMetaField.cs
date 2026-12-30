@@ -7,6 +7,8 @@
 */
 
 
+using System.Diagnostics;
+
 namespace igLibrary.Core
 {
 	public class igFloatMetaField : igMetaField
@@ -14,6 +16,25 @@ namespace igLibrary.Core
 		public static igFloatMetaField _MetaField { get; private set; } = new igFloatMetaField();
 		public override object? ReadIGZField(igIGZLoader loader) => loader._stream.ReadSingle();
 		public override void WriteIGZField(igIGZSaver saver, igIGZSaver.SaverSection section, object? value) => section._sh.WriteSingle((float)value);
+
+
+
+
+		/// <summary>
+		/// Writes a field to an IGX file
+		/// </summary>
+		/// <param name="refname">The refname of the current object being written</param>
+		/// <param name="saver">The IGX to write the data to</param>
+		/// <param name="value">The value to write</param>
+		/// <param name="attributeName">Overridable attrbute name, specify null for the default</param>
+		public override void WriteIGXField(string refname, igIGXSaver saver, object? value, string? attributeName = null)
+		{
+			Debug.Assert(value != null);
+
+			saver.Document.WriteAttributeString(attributeName ?? "value", Localisation.ConvertToString((float)value));
+		}
+
+
 		public override uint GetAlignment(IG_CORE_PLATFORM platform) => 4;
 		public override uint GetSize(IG_CORE_PLATFORM platform) => 4;
 		public override Type GetOutputType() => typeof(float);

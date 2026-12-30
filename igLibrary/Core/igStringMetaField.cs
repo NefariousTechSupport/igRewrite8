@@ -80,6 +80,31 @@ namespace igLibrary.Core
 				}
 			}
 		}
+
+
+		/// <summary>
+		/// Whether or not an IGX value should be written
+		/// </summary>
+		/// <param name="value">The value to write</param>
+		public override bool ShouldWriteIGXField(object? value)
+		{
+			return value != null;
+		}
+
+
+		/// <summary>
+		/// Writes a field to an IGX file
+		/// </summary>
+		/// <param name="refname">The refname of the current object being written</param>
+		/// <param name="saver">The IGX to write the data to</param>
+		/// <param name="value">The value to write</param>
+		/// <param name="attributeName">Overridable attrbute name, specify null for the default</param>
+		public override void WriteIGXField(string refname, igIGXSaver saver, object? value, string? attributeName = null)
+		{
+			saver.Document.WriteAttributeString(attributeName ?? "value", (string?)value);
+		}
+
+
 		public override uint GetAlignment(IG_CORE_PLATFORM platform) => igAlchemyCore.GetPointerSize(platform);
 		public override uint GetSize(IG_CORE_PLATFORM platform) => igAlchemyCore.GetPointerSize(platform);
 		public override Type GetOutputType() => typeof(string);
