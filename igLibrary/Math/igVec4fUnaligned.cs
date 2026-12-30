@@ -42,5 +42,14 @@ namespace igLibrary.Math
 		}
 		public static igVec4fUnaligned operator+(igVec4fUnaligned a, igVec4fUnaligned b) => new igVec4fUnaligned(a._x + b._x, a._y + b._y, a._z + b._z, a._w + b._w);
 		public static igVec4fUnaligned operator-(igVec4fUnaligned a, igVec4fUnaligned b) => new igVec4fUnaligned(a._x - b._x, a._y - b._y, a._z - b._z, a._w - b._w);
+
+
+		public override string ToString()
+		{
+			return Localisation.ConvertToString(_x) + ","
+			     + Localisation.ConvertToString(_y) + ","
+			     + Localisation.ConvertToString(_z) + ","
+			     + Localisation.ConvertToString(_w);
+		}
 	}
 }

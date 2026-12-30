@@ -39,5 +39,13 @@ namespace igLibrary.Math
 		}
 		public static igVec3uc operator+(igVec3uc a, igVec3uc b) => new igVec3uc((byte)(a._x + b._x), (byte)(a._y + b._y), (byte)(a._z + b._z));
 		public static igVec3uc operator-(igVec3uc a, igVec3uc b) => new igVec3uc((byte)(a._x - b._x), (byte)(a._y - b._y), (byte)(a._z - b._z));
+
+
+		public override string ToString()
+		{
+			return Localisation.ConvertToString(_x) + ","
+			     + Localisation.ConvertToString(_y) + ","
+			     + Localisation.ConvertToString(_z);
+		}
 	}
 }

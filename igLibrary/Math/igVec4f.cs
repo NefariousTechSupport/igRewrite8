@@ -42,5 +42,14 @@ namespace igLibrary.Math
 		}
 		public static igVec4f operator+(igVec4f a, igVec4f b) => new igVec4f(a._x + b._x, a._y + b._y, a._z + b._z, a._w + b._w);
 		public static igVec4f operator-(igVec4f a, igVec4f b) => new igVec4f(a._x - b._x, a._y - b._y, a._z - b._z, a._w - b._w);
+
+
+		public override string ToString()
+		{
+			return Localisation.ConvertToString(_x) + ","
+			     + Localisation.ConvertToString(_y) + ","
+			     + Localisation.ConvertToString(_z) + ","
+			     + Localisation.ConvertToString(_w);
+		}
 	}
 }

@@ -36,5 +36,12 @@ namespace igLibrary.Math
 		}
 		public static igVec2f operator+(igVec2f a, igVec2f b) => new igVec2f(a._x + b._x, a._y + b._y);
 		public static igVec2f operator-(igVec2f a, igVec2f b) => new igVec2f(a._x - b._x, a._y - b._y);
+
+
+		public override string ToString()
+		{
+			return Localisation.ConvertToString(_x) + ","
+			     + Localisation.ConvertToString(_y);
+		}
 	}
 }

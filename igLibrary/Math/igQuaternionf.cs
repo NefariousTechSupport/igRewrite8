@@ -24,5 +24,14 @@ namespace igLibrary.Math
 			_z = z;
 			_w = w;
 		}
+
+
+		public override string ToString()
+		{
+			return Localisation.ConvertToString(_x) + ","
+			     + Localisation.ConvertToString(_y) + ","
+			     + Localisation.ConvertToString(_z) + ","
+			     + Localisation.ConvertToString(_w);
+		}
 	}
 }

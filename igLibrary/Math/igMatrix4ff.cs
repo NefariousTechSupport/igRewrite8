@@ -56,5 +56,26 @@ namespace igLibrary.Math
 			_m43 = mat[14];
 			_m44 = mat[15];
 		}
+
+
+		public override string ToString()
+		{
+			return Localisation.ConvertToString(_m11) + ","
+			     + Localisation.ConvertToString(_m12) + ","
+			     + Localisation.ConvertToString(_m13) + ","
+			     + Localisation.ConvertToString(_m14) + ","
+			     + Localisation.ConvertToString(_m21) + ","
+			     + Localisation.ConvertToString(_m22) + ","
+			     + Localisation.ConvertToString(_m23) + ","
+			     + Localisation.ConvertToString(_m24) + ","
+			     + Localisation.ConvertToString(_m31) + ","
+			     + Localisation.ConvertToString(_m32) + ","
+			     + Localisation.ConvertToString(_m33) + ","
+			     + Localisation.ConvertToString(_m34) + ","
+			     + Localisation.ConvertToString(_m41) + ","
+			     + Localisation.ConvertToString(_m42) + ","
+			     + Localisation.ConvertToString(_m43) + ","
+			     + Localisation.ConvertToString(_m44);
+		}
 	}
 }

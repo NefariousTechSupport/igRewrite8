@@ -39,5 +39,13 @@ namespace igLibrary.Math
 		}
 		public static igVec3fAligned operator+(igVec3fAligned a, igVec3fAligned b) => new igVec3fAligned(a._x + b._x, a._y + b._y, a._z + b._z);
 		public static igVec3fAligned operator-(igVec3fAligned a, igVec3fAligned b) => new igVec3fAligned(a._x - b._x, a._y - b._y, a._z - b._z);
+
+
+		public override string ToString()
+		{
+			return Localisation.ConvertToString(_x) + ","
+			     + Localisation.ConvertToString(_y) + ","
+			     + Localisation.ConvertToString(_z);
+		}
 	}
 }
