@@ -202,7 +202,18 @@ namespace igLibrary.Core
 					if(i < _parent!._metaFields.Count && _metaFields[i] == _parent._metaFields[i]) continue;
 					if(_metaFields[i] is igPropertyFieldMetaField) continue;
 
-					IEnumerable<FieldInfo> applicable = fields.Where(x => x.Name == _metaFields[i]._fieldName);
+					IEnumerable<FieldInfo> applicable = fields.Where(x =>
+					{
+						foreach (igSerialiseAsAttribute renameAttr in x.GetCustomAttributes<igSerialiseAsAttribute>())
+						{
+							if (renameAttr.Game == igArkCore.Game)
+							{
+								return renameAttr.Name == _metaFields[i]._fieldName;
+							}
+						}
+						return x.Name == _metaFields[i]._fieldName;
+					});
+
 					     if(applicable.Count() == 1) _metaFields[i]._fieldHandle = applicable.ElementAt(0);
 					else if(_vTablePointer.GetProperty(_metaFields[i]._fieldName!) != null) continue;
 					else if(applicable.Count() == 0) throw new NotImplementedException($"Field {_metaFields[i]._fieldName} is missing from type {_name}. Contact a developer.");

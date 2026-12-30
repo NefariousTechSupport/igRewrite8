@@ -141,7 +141,21 @@ namespace igLibrary.Core
 			{
 				for(int i = 0; i < _fieldList.Count; i++)
 				{
-					_fieldList[i]._fieldHandle = _vTablePointer.GetField(_fieldList[i]._fieldName ?? $"_unk{i}");
+					string fieldName = _fieldList[i]._fieldName ?? $"_unk{i}";
+
+					IEnumerable<FieldInfo> applicable = _vTablePointer.GetFields().Where(x =>
+					{
+						foreach (igSerialiseAsAttribute renameAttr in x.GetCustomAttributes<igSerialiseAsAttribute>())
+						{
+							if (renameAttr.Game == igArkCore.Game)
+							{
+								return renameAttr.Name == fieldName;
+							}
+						}
+						return x.Name == fieldName;
+					});
+
+					_fieldList[i]._fieldHandle = applicable.FirstOrDefault();
 				}
 			}
 		}
