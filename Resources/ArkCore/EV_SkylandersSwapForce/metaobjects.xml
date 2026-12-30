@@ -16952,8 +16952,12 @@
 			<metafield type="igUnsignedShortMetaField" offset="0x0010" name="_modulationCyclesInt" default="8"/>
 			<metafield type="igBoolMetaField" offset="0x0012" name="_hasModulation"/>
 			<metafield type="igUnsignedCharMetaField" offset="0x0013" name="_flags"/>
-			<metafield type="igFloatArrayMetaField" offset="0x0000" name="_noiseData" num="1026"/>
-			<metafield type="igRandomMetaField" offset="0x0000" name="_rng"/>
+			<metafield type="igStaticMetaField" offset="0x0000" name="_noiseData" persistent="false" implicitAlignment="false" requiredAlignment="0" storageMetaField="f0">
+				<metafield type="igFloatArrayMetaField" offset="0x0000" implicitAlignment="false" requiredAlignment="4" num="1026"/>
+			</metafield>
+			<metafield type="igStaticMetaField" offset="0x0000" name="_rng" persistent="false" implicitAlignment="false" requiredAlignment="0" storageMetaField="f0">
+				<metafield type="igRandomMetaField" offset="0x0000" implicitAlignment="false" requiredAlignment="4"/>
+			</metafield>
 			<metafield type="igBitFieldMetaField" offset="0x0013" name="_modulationType" shift="0x00" bits="0x04" storageField="_flags" assignmentField="f0">
 				<metafield type="igEnumMetaField" offset="0x0000" metaenum="ModulationType"/>
 			</metafield>

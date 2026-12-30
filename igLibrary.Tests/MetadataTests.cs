@@ -181,6 +181,14 @@ public class MetadataTest
 	/// Ensure that the metadata for igVfxModulationHelper has been corrected
 	/// </summary>
 	[Fact]
+	public void SwapForceVfxModulationHelper()   => VfxModulationHelperChecks(igArkCore.EGame.EV_SkylandersSwapForce);
+
+
+
+	/// <summary>
+	/// Ensure that the metadata for igVfxModulationHelper has been corrected
+	/// </summary>
+	[Fact]
 	public void SuperChargersVfxModulationHelper() => VfxModulationHelperChecks(igArkCore.EGame.EV_SkylandersSuperchargers);
 
 
