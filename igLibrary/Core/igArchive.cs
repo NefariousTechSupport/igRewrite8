@@ -453,12 +453,43 @@ namespace igLibrary.Core
 		private uint HashFilePath(string filepath)
 		{
 			string pathToHash = filepath;
-			if((_archiveHeader._flags & 1u) != 0)
+			if ((_archiveHeader._flags & 1u) != 0)
 			{
+				// "u:\temporary\ps3_loose\packages\generated\shaders\shaders_ps3.pkgb"
+				// becomes
+				// "u:/temporary/ps3_loose/packages/generated/shaders/shaders_ps3.pkgb"
 				pathToHash = pathToHash.Replace('\\', '/');
 				pathToHash = pathToHash.ToLower();
 			}
-			if((_archiveHeader._flags & 2u) != 0) pathToHash = Path.GetFileName(pathToHash);
+			if ((_archiveHeader._flags & 2u) != 0)
+			{
+				// "u:\temporary\ps3_loose\packages\generated\shaders\shaders_ps3.pkgb"
+				// becomes
+				// "shaders_ps3.pkgb"
+				pathToHash = Path.GetFileName(pathToHash);
+			}
+			if ((_archiveHeader._flags & 4u) != 0)
+			{
+				// "u:\temporary\ps3_loose\packages\generated\shaders\shaders_ps3.pkgb"
+				// becomes
+				// "packages\generated\shaders\shaders_ps3.pkgb"
+				if (pathToHash.Contains(':'))
+				{
+					byte segment = 0;
+					for (int c = 0; c < pathToHash.Length; c++)
+					{
+						if (pathToHash[c] == '\\' || pathToHash[c] == '/')
+						{
+							segment++;
+							if (segment == 3)
+							{
+								pathToHash = pathToHash.Substring(c);
+								break;
+							}
+						}
+					}
+				}
+			}
 			pathToHash = pathToHash.TrimStart('/', '\\');
 			return igHash.Hash(pathToHash);
 		}
